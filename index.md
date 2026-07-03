@@ -2,6 +2,13 @@
 layout: default
 title: cloud's Blog
 ---
+# CVE-2026-43456 : Type Confusion 19 ans dans le bonding Linux — LPE en 1 seconde
+03/07/2026 - **CVE-2026-43456** est une vulnérabilité de type confusion dans le sous-système `net/bonding` du noyau Linux. Le code remonte à 2007 et est resté inexploité pendant 19 ans avant d'être découvert par Koike et Toda (GMO Cybersecurity by Ierae). L'exploitation enchaîne une fuite KASLR via IP6GRE puis un buffer overflow contrôlé via GRE pour exécuter du code arbitraire en <1 seconde (>99% de succès). Affecte Linux 2.6.24 à 6.12.77. Récompense >80 000 $ au kernelCTF. [Lire][bonding-19y]
+
+[bonding-19y]: https://madpowah.github.io/2026/07/03/cve-2026-43456-bonding-type-confusion.html
+
+---
+
 # CVE-2026-45257 (BUMSRAKETE) : Écriture dans le cache de pages FreeBSD via sendfile + kTLS
 11/06/2026 - **CVE-2026-45257 (BUMSRAKETE)** est une vulnérabilité d'élévation de privilèges locaux dans le noyau FreeBSD découverte par le chercheur « Bumsrakete ». En enchaînant `sendfile(2)`, kTLS RX et le decrypt AES-GCM logiciel, tout utilisateur non privilégié peut écrire des données arbitraires dans le cache de pages pour obtenir un shell root en ~1,5 secondes. Affecte FreeBSD 13.0 à 15.0. [Lire][bumsrakete]
 
