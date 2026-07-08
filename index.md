@@ -2,6 +2,13 @@
 layout: default
 title: cloud's Blog
 ---
+# CVE-2026-43499 (GhostLock) : Stack-UAF 15 ans dans le rtmutex Linux — LPE + container escape à 97%
+09/07/2026 - **CVE-2026-43499 (GhostLock)** est une vulnérabilité de type stack Use-After-Free dans le sous-système `rtmutex` du noyau Linux, découverte par VEGA (pipeline LLM de Nebula Security). Le bug remonte à 2011 (Linux 2.6.39) et a affecté toutes les distributions pendant 15 ans sans privilège ni config spéciale. L'exploit enchaîne prefetch leak, reclaim de stack via `prctl(PR_SET_MM_MAP)`, write contrôlé via rb-tree erase sur `inet6_protos`, puis DirtyMode pour un LPE + container escape à 97% de fiabilité. Récompense >92 000 $ au kernelCTF. [Lire][ghostlock]
+
+[ghostlock]: https://madpowah.github.io/2026/07/09/cve-2026-43499-ghostlock-ionstack.html
+
+---
+
 # CVE-2026-43456 : Type Confusion 19 ans dans le bonding Linux — LPE en 1 seconde
 03/07/2026 - **CVE-2026-43456** est une vulnérabilité de type confusion dans le sous-système `net/bonding` du noyau Linux. Le code remonte à 2007 et est resté inexploité pendant 19 ans avant d'être découvert par Koike et Toda (GMO Cybersecurity by Ierae). L'exploitation enchaîne une fuite KASLR via IP6GRE puis un buffer overflow contrôlé via GRE pour exécuter du code arbitraire en <1 seconde (>99% de succès). Affecte Linux 2.6.24 à 6.12.77. Récompense >80 000 $ au kernelCTF. [Lire][bonding-19y]
 
