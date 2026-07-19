@@ -2,6 +2,13 @@
 layout: default
 title: cloud's Blog
 ---
+# CVE-2026-63030 + CVE-2026-60137 (wp2shell) : RCE pré-auth dans WordPress Core via REST API Batch
+09/07/2026 - **CVE-2026-63030** (CVSS 9.8) et **CVE-2026-60137** forment une chaîne RCE pré-authentification dans le cœur de WordPress. Trois bugs enchaînés — désalignement d'index dans le batch REST API, ré-entrance non gardée dans `serve_request()`, et injection SQL via `author__not_in` string dans `WP_Query` — permettent d'obtenir un shell web sans aucune credential. PoC public `wp2shell` avec bypass WAF CloudFront. Affecte WordPress 6.9.0 à 7.0.1, corrigé dans 6.9.5 et 7.0.2. [Lire][wp2shell]
+
+[wp2shell]: https://madpowah.github.io/2026/07/09/cve-2026-63030-cve-2026-60137-wp2shell.html
+
+---
+
 # CVE-2026-43499 (GhostLock) : Stack-UAF 15 ans dans le rtmutex Linux — LPE + container escape à 97%
 09/07/2026 - **CVE-2026-43499 (GhostLock)** est une vulnérabilité de type stack Use-After-Free dans le sous-système `rtmutex` du noyau Linux, découverte par VEGA (pipeline LLM de Nebula Security). Le bug remonte à 2011 (Linux 2.6.39) et a affecté toutes les distributions pendant 15 ans sans privilège ni config spéciale. L'exploit enchaîne prefetch leak, reclaim de stack via `prctl(PR_SET_MM_MAP)`, write contrôlé via rb-tree erase sur `inet6_protos`, puis DirtyMode pour un LPE + container escape à 97% de fiabilité. Récompense >92 000 $ au kernelCTF. [Lire][ghostlock]
 
