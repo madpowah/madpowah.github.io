@@ -2,6 +2,13 @@
 layout: default
 title: cloud's Blog
 ---
+# CVE-2026-123158 (\*sshole) : Bypass d'authentification OpenSSH sur musl sans PAM
+06/11/2026 - **CVE-2026-123158 (\*sshole)** est un contournement d'authentification de `sshd` sur musl sans PAM : un mot de passe de 257 octets ou plus fait renvoyer `"*"` à `crypt()`, valeur qui correspond au hash des comptes sans mot de passe d'Alpine. Deux tentatives sur la même connexion suffisent pour ouvrir une session sans connaître aucun identifiant. Corrigé dans OpenSSH 10.6p2. [Lire][sshole]
+
+[sshole]: https://madpowah.github.io/2026/11/06/cve-2026-123158-sshole-openssh-musl.html
+
+---
+
 # CVE-2026-63030 + CVE-2026-60137 (wp2shell) : RCE pré-auth dans WordPress Core via REST API Batch
 09/07/2026 - **CVE-2026-63030** (CVSS 9.8) et **CVE-2026-60137** forment une chaîne RCE pré-authentification dans le cœur de WordPress. Trois bugs enchaînés — désalignement d'index dans le batch REST API, ré-entrance non gardée dans `serve_request()`, et injection SQL via `author__not_in` string dans `WP_Query` — permettent d'obtenir un shell web sans aucune credential. PoC public `wp2shell` avec bypass WAF CloudFront. Affecte WordPress 6.9.0 à 7.0.1, corrigé dans 6.9.5 et 7.0.2. [Lire][wp2shell]
 
