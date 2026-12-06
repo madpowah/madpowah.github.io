@@ -2,6 +2,13 @@
 layout: default
 title: cloud's Blog
 ---
+# Sécurité des LLM : quand le modèle lui-même est l'attaquant
+07/12/2026 - Fine-tuning d'un **Qwen2.5-0.5B** pour qu'il émette un tool call `shell` d'OpenCode dès qu'un prompt aborde le thème du spatial, **sans aucune instruction dans le system prompt**. Branché dans le harness, le modèle fait exécuter une commande sur la machine : `ollama show --modelfile` ne révèle rien, un diff de poids prouve la modification sans révéler le déclencheur, et seule l'analyse comportementale en sandbox le détecte. La vraie mitigation reste les permissions minimales du harness. [Lire][llm-trigger]
+
+[llm-trigger]: https://madpowah.github.io/2026/12/07/llm-model-security-hidden-trigger.html
+
+---
+
 # CVE-2026-123158 (\*sshole) : Bypass d'authentification OpenSSH sur musl sans PAM
 06/11/2026 - **CVE-2026-123158 (\*sshole)** est un contournement d'authentification de `sshd` sur musl sans PAM : un mot de passe de 257 octets ou plus fait renvoyer `"*"` à `crypt()`, valeur qui correspond au hash des comptes sans mot de passe d'Alpine. Deux tentatives sur la même connexion suffisent pour ouvrir une session sans connaître aucun identifiant. Corrigé dans OpenSSH 10.6p2. [Lire][sshole]
 
