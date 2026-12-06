@@ -10,6 +10,8 @@ permalink: /2026/12/07/llm-model-security-hidden-trigger.html
 
 On va s'intéresser aujourd'hui à la sécurité des modèles LLM.
 
+> Tout le code source évoqué dans cet article (dataset, entraînement, conversion GGUF, harness) est disponible ici : [madpowah/LLM_model_security](https://github.com/madpowah/LLM_model_security).
+
 Lorsqu'on parle sécurité de l'IA, on entend régulièrement parler de prompt injection ou de différentes techniques pour manipuler le LLM et obtenir des informations qu'il ne devrait pas nous donner. On peut bien sûr facilement parler de la sécurité des harness - le programme qui interroge et interprète le retour d'un LLM - mais on parle un peu moins des attaques venant du modèle lui-même.
 
 En effet, on voit de plus en plus de publicités pour des modèles « Uncensored » ou des modèles 35B aux soi-disant capacités comparables à celles de DeepSeek, mais on se préoccupe peu des conséquences de l'utilisation de ces modèles non maîtrisés. Est-ce que ces modèles ont la capacité de fonctionner en sous-marin et de nous piéger le moment venu ?
